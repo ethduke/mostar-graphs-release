@@ -47,7 +47,9 @@ For a bipartite graph of diameter 4, a common neighbor determines whether two di
 The library checks the required bounds. It can then compute each vertex’s distance sum by counting neighbors and shared neighborhoods.
 The enumeration theorem does not predict execution time.
 
-We compared two builds of the same C++ scorer. One used **ethduke · shared neighbors**. The other used breadth-first search (BFS).
+**mostar-graphs · Shared neighbors (ours)** uses packed neighbor sets to implement the [distance sum from Section 4](../README.md#how-the-shortcut-works).
+**Baseline · Packed BFS** uses [the same C++17 scorer with the shortcut disabled](../tools/holdout.py#L77-L86).
+This control differs from the separate queue-based breadth-first search (BFS) in the first table.
 The shared-neighbor method had the lower median on all 16 cyclic layouts per computer.
 Across the 12 shuffled cyclic layouts, the observed BFS to shared-neighbor time ratios ranged from 1.20 to 1.30 on Mac and 2.00 to 5.06 on Linux.
 Taking the median ratio across shuffles per graph, the geometric mean for the four graphs was 1.25 on Mac and 2.78 on Linux.
@@ -63,7 +65,7 @@ The complete CGTea comparison also includes tree, symmetry and other implementat
 On the Mac, we reran the [earlier scorer](../tools/prior.cpp) with shared neighbors enabled and disabled.
 The graph has 6,259,994 edges, diameter 4 and index 16. Its adjacency digest matched the original.
 We used seed 43 and alternated the two builds on identical packed inputs.
-The median of three timed calls after a warm-up was **0.383 s** with shared neighbors and **25.333 s** with BFS.
+The median of three timed calls after a warm-up was **0.383 s** with shared neighbors and **25.333 s** with the earlier scorer’s queue-based BFS.
 CGTea was not part of this comparison.
 
 ## Reproduce the measurements

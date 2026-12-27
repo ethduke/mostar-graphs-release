@@ -36,8 +36,8 @@ class Chart:
 
 
 def ratios(hosts):
-    rows = [('mac','Mac',BLUE), ('linux','Linux VM',RUST)]
-    c = Chart(486, 'Verification time by graph family',
+    rows = [('mac','Mac',INK), ('linux','Linux VM','#006a64')]
+    c = Chart(486, 'Complete scorers by family  ·  mostar-graphs (ours) and CGTea',
               'CGTea time / mostar-graphs time   ·   24 graphs   ·   3 shuffled vertex orders per graph')
     x = lambda t: 410+147*log10(t)
     c.text(24,111,'Graph family')
@@ -62,19 +62,24 @@ def ratios(hosts):
             c.dot(x(mid),h,color,i==1)
     c.text(24,418,'Each mark shows the geometric mean of four graph medians. Lines show the observed range.',17)
     c.text(24,445,'The scale is logarithmic. A ratio above 1 favors mostar-graphs. Timings exclude input conversion.',17)
-    c.text(24,471,'Eight timed calls per layout  ·  CGTea C++ report and mostar-graphs C++17  ·  68–564 vertices',16,BLUE)
+    c.text(24,471,'68–564 vertices  ·  Markers identify computers. Ratios include all differences between the scorers.',16,INK)
     return c.svg()
 
 
 def paired(hosts):
     cases=[(key, i) for key in ('mac','linux') for i in range(4)]
-    c=Chart(567, 'Shared neighbors and breadth-first search on one cyclic graph',
-            '564 vertices  ·  20,320 edges  ·  diameter 4  ·  Mostar index 16  ·  median milliseconds')
+    c=Chart(642, 'mostar-graphs  ·  Effect of the shared-neighbor optimization',
+            'Cyclic graph  ·  564 vertices  ·  20,320 edges  ·  diameter 4  ·  Mostar index 16')
+    c.dot(31,106,BLUE)
+    c.text(47,112,'mostar-graphs · Shared neighbors (ours)',19,BLUE)
+    c.dot(467,106,RUST,True)
+    c.text(483,112,'Baseline · Packed BFS (shortcut off)',19,RUST)
+    c.text(24,142,'Both builds use the same C++17 scorer. BFS means breadth-first search. Lower time is better.',17)
+    c.line(24,155,876,155,INK,.8)
+    c.lines.append('<g transform="translate(0 65)">')
     c.text(24,115,'Vertex order')
-    c.dot(192,109,BLUE)
-    c.dot(387,109,RUST,True)
-    c.text(338,115,'Shared neighbors',17,BLUE,'end')
-    c.text(436,115,'BFS',17,RUST,'end')
+    c.text(322,115,'Ours (ms)',17,BLUE,'end')
+    c.text(436,115,'BFS (ms)',17,RUST,'end')
     pairs=[]
     for key,layout in cases:
         r,=[r for r in hosts[key] if r['n']==564 and r['layout']==layout]
@@ -90,20 +95,21 @@ def paired(hosts):
         y=151+38*j+(7 if j>=4 else 0)
         host='Mac' if key=='mac' else 'Linux VM'
         c.text(24,y+6,host+(' · original' if not layout else f' · shuffle {layout}'))
-        c.text(338,y+6,f'{a:.3f}',18,BLUE,'end')
+        c.text(322,y+6,f'{a:.3f}',18,BLUE,'end')
         c.text(436,y+6,f'{b:.3f}',18,RUST,'end')
         c.line(x(a),y-5,x(b),y+5,'#8b9399',1.6)
         c.dot(x(a),y-5,BLUE)
         c.dot(x(b),y+5,RUST,True)
     c.line(24,286,876,286)
     c.line(24,443,876,443,INK,1.3)
-    c.text(24,470,'Each point is the median of eight timed calls. Only the shared-neighbor shortcut changes.',17)
+    c.text(24,470,'Median of eight calls after warm-up. Packed BFS ran last in each round. Both builds returned 16.',17)
     c.line(24,485,876,485,INK,.8)
-    c.text(24,508,'Separate Mac test  ·  10,000 vertices  ·  first adaptive scorer  ·  median of three calls',18,INK)
+    c.text(24,508,'Separate Mac test  ·  10,000 vertices  ·  earlier scorer  ·  median of three calls on packed edges',18,INK)
     t=large()
-    c.text(24,542,f"Shared neighbors   {t['formula']:.3f} s",22,BLUE)
-    c.text(463,542,f"Breadth-first search   {t['direct']:.3f} s",22,RUST)
-    c.line(24,556,876,556,INK,1.3)
+    c.text(24,542,f"Ours · Shared neighbors   {t['formula']:.3f} s",22,BLUE)
+    c.text(463,542,f"Baseline · Queue BFS   {t['direct']:.3f} s",22,RUST)
+    c.line(24,561,876,561,INK,1.3)
+    c.lines.append('</g>')
     return c.svg()
 
 

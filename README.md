@@ -22,6 +22,8 @@ The exact answer is 4.
 For each vertex, add the shortest distances to all other vertices.
 For each edge, take the absolute difference between the two distance sums at its ends.
 Add these differences to get the Mostar index.
+This works because the distances from any vertex to the two ends of an edge differ by at most one.
+Each vertex contributes +1, 0 or −1 to the difference before we take its absolute value.
 
 ![Two graphs with the same vertex degrees and distance sums have Mostar indices 4 and 8.](docs/pair.svg)
 
@@ -71,43 +73,66 @@ Each graph has a reference index and diameter.
 Use `measure(graph, method="native")` for the optional C++17 implementation on Linux or macOS.
 This implementation accepts up to 10,000 vertices. Use `pack(graph)` to reuse the same edges.
 
-## What changed when we used shared neighbors?
+## Which algorithm is ours?
 
-[Section 4 of ethduke’s preprint](https://ethduke.github.io/mostar-entropy.pdf#page=7) gives a distance calculation for bipartite graphs of diameter 4.
-Two distinct vertices on the same side have distance 2 if they share a neighbor.
-Otherwise, their distance is 4.
-The library checks the distance conditions before it uses this method.
+**Shared neighbors** is our [C++17 implementation](src/mostar_graphs/_score.cpp#L110-L169) of the distance calculation in [Section 4 of ethduke’s preprint](https://ethduke.github.io/mostar-entropy.pdf#page=7).
+**Baseline BFS** is the same scorer with this shortcut disabled.
+Both compute the exact Mostar index.
+The preprint counts graphs. The timings below measure our implementation.
 
-We compared this method with breadth-first search (BFS) in the same C++17 scorer.
+### How the shortcut works
+
+Consider a bipartite graph of diameter 4 with $N$ vertices on each side.
+Two distinct vertices on the same side are 2 steps apart if they share a neighbor and 4 otherwise.
+On opposite sides, the distance is 1 for neighbors and 3 for all other pairs.
+
+Let $m_x$ count the other vertices on the same side as $x$ that share no neighbor with $x$.
+Section 4 gives the sum of distances from $x$ as
+
+$$T(x) = 5N - 2 - 2(\deg(x) - m_x).$$
+
+Our code combines neighbor sets as bitsets and counts the missing vertices.
+It checks the distance bounds before accepting the result.
+If this check fails, the scorer falls back to breadth-first search (BFS).
+
+### What changed when we enabled the shortcut?
+
+The blue circles show our shared-neighbor method. The open squares show our [packed BFS baseline](src/mostar_graphs/_score.cpp#L249-L255).
 Counting shared neighbors reduced the median time on all 16 cyclic layouts on each computer.
 Across the four cyclic graphs, the geometric mean of the BFS time divided by shared-neighbor time was **1.25 on Mac** and **2.78 on Linux**.
 We used the median ratio over three shuffles per graph.
 The BFS control ran last in each round.
 In the [earlier test](docs/BENCHMARK.md), BFS took less time on one Mac layout.
 
-![Median times for four orders of the same 564-vertex graph on a Mac and a Linux VM. The separate large test used only the Mac.](docs/rerun/shared-neighbors.svg)
+![mostar-graphs shared neighbors (ours) versus packed BFS. Original order, 564 vertices, Mac 0.506 vs 0.530 ms and Linux 0.464 vs 1.638 ms.](docs/rerun/shared-neighbors.svg)
 
 The [10,000-vertex test](docs/rerun/large.json) compared two builds of the first adaptive scorer on packed edges.
-It ran on the Mac only. CGTea was outside this test.
+On the Mac, the median of three calls was **0.383 s with shared neighbors** and **25.333 s with [queue BFS](tools/prior.cpp#L173)**.
+This separate test used one graph and a different BFS implementation. It did not include CGTea.
 
 ## How does mostar-graphs compare with CGTea?
 
 [CGTea’s C++ report](https://github.com/rostam/CGTea/blob/c8e341d809a581fb2c34ff17d814af09c564fe61/reports/MostarIndex.cpp) computes all distances with Floyd–Warshall.
 It then checks every vertex for each edge.
-[Our C++17 scorer](src/mostar_graphs) uses distance sums.
+[Our C++17 scorer](src/mostar_graphs/_score.cpp#L377-L418) uses distance sums.
 It can use subtree sizes on trees, shared neighbors on suitable bipartite graphs, or BFS.
 
 The table shows median milliseconds for the 564-vertex graph above in its original order.
-Each method ran eight times after one warm-up.
+We timed eight native calls per method after one warm-up. These times exclude Python input conversion.
 
 | Method | Mac arm64 | Linux x86-64 VM |
 |---|---:|---:|
 | CGTea | 76.207 | 109.324 |
-| Queue-based BFS | 6.576 | 9.388 |
-| mostar-graphs with shared neighbors disabled | 0.530 | 1.638 |
-| **mostar-graphs v0.2.0** | **0.506** | **0.464** |
+| Separate queue-based BFS | 6.576 | 9.388 |
+| mostar-graphs · Packed BFS (shortcut off) | 0.530 | 1.638 |
+| mostar-graphs v0.2.0 · Shared neighbors (ours) | 0.506 | 0.464 |
+| mostar-graphs · Earlier adaptive scorer | 0.490 | 0.444 |
 
-We tested 24 graphs from six families with 68 to 564 vertices in four orders each.
+The earlier adaptive scorer was fastest on this input on both computers.
+The separate queue implementation processes vertices one by one. Packed BFS processes sets of vertices in parallel within a machine word.
+
+After the [earlier study](docs/BENCHMARK.md#scope-of-the-measurements), we retained 24 of 32 graphs from six families whose generators are in this release.
+We reran those 24 graphs with 68 to 564 vertices in four orders each.
 Both programs and a separate shortest-path check agreed on all 96 layouts per computer.
 
 | Measurement | Mac arm64 | Linux x86-64 VM |
@@ -121,7 +146,7 @@ Both programs and a separate shortest-path check agreed on all 96 layouts per co
 ![CGTea time ratios by graph family on both computers. The largest ratio was for trees on Mac and cyclic graphs on Linux.](docs/rerun/families.svg)
 
 The earlier adaptive scorer still won most Linux shuffles.
-The CGTea ratios compare the complete scorers. They include other algorithm and implementation differences.
+The CGTea ratios include all differences between the scorers. Only the four cyclic graphs used the shared-neighbor shortcut.
 For each graph, we used the median ratio across three shuffled orders.
 The intervals describe variation with graph selection.
 We excluded generation, input conversion and compilation.
