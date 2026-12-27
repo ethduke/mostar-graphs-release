@@ -1,0 +1,42 @@
+name: Linux CGTea replay
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12'
+      - name: Prepare pinned sources
+        run: |
+          python -m pip install networkx==3.5
+          cd "$RUNNER_TEMP"
+          git init cg
+          git -C cg fetch --depth=1 https://github.com/rostam/CGTea.git c8e341d809a581fb2c34ff17d814af09c564fe61
+          git -C cg checkout --detach FETCH_HEAD
+          curl --fail --retry 3 --location https://archives.boost.io/release/1.85.0/source/boost_1_85_0.tar.bz2 -o boost.tar.bz2
+          echo '7009fe1faa1697476bdc7027703a2badb84e849b7b0baad5086b087b971f8617  boost.tar.bz2' | sha256sum --check
+          tar -xjf boost.tar.bz2 boost_1_85_0/boost
+      - name: Check and time identical graph layouts
+        run: |
+          PYTHONPATH=src python -B tools/holdout.py "$RUNNER_TEMP/cg" "$RUNNER_TEMP/boost_1_85_0" linux.jsonl
+          PYTHONPATH=src:tools python -B - <<'PYTHON'
+          import json
+          from replay import DOCS, validate
+          reference = json.loads((DOCS / "timings.json").read_text())["linux"]["rows"]
+          rows = validate(DOCS.parent / "linux.jsonl", reference)
+          print("Validated", len(rows), "layouts against the reference records")
+          PYTHON
+          sha256sum linux.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: linux-holdout
+          path: linux.jsonl
+          if-no-files-found: error
+          retention-days: 7
