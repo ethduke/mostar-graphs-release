@@ -41,10 +41,17 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(len(text.splitlines()), 1 + 3200 * len(hosts))
         for path, content in figures(hosts).items():
             self.assertEqual(content, path.read_text())
+        self.assertEqual(set(hosts), {'mac', 'linux'})
         stats = replay.report(hosts['mac'])
         self.assertEqual([round(stats[k], 2) for k in ('geomean','low','high')], [38.94,30.29,49.54])
         self.assertEqual([stats[k] for k in ('all_cgtea_wins','disabled_wins','adaptive_wins','queue_wins')],
                          [96,16,39,64])
+        linux = replay.report(hosts['linux'])
+        self.assertEqual([round(linux[k], 2) for k in ('geomean','low','high')], [41.74,33.88,51.38])
+        self.assertEqual([linux[k] for k in ('all_cgtea_wins','disabled_wins','adaptive_wins','queue_wins')],
+                         [96,16,32,51])
+        for mac, other in zip(hosts['mac'], hosts['linux'], strict=True):
+            self.assertTrue(all(mac[k] == other[k] for k in replay.KEYS))
         self.assertEqual([round(replay.large()[k],3) for k in ('formula','direct')], [0.383,25.333])
 
     def test_station_record(self):

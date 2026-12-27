@@ -21,6 +21,8 @@ def require(condition, message):
 
 def validate(path, original):
     metadata, *rows = map(json.loads, path.read_text().splitlines())
+    target = {'mac': ('Darwin','arm64'), 'linux': ('Linux','x86_64')}[path.stem]
+    require((metadata['system'],metadata['arch']) == target, 'Unexpected replay platform')
     require((metadata['cgtea'], metadata['networkx'], metadata['boost']) == (CG, '3.5', '1_85'),
             'Dependency mismatch')
     require(len(rows) == len({r['sha256'] for r in rows}) == 96, 'Expected 96 unique layouts')
@@ -41,7 +43,7 @@ def validate(path, original):
 def table():
     original = json.loads((DOCS/'timings.json').read_text())
     hosts = {p.stem: validate(p, original[p.stem]['rows']) for p in sorted(RUN.glob('*.jsonl'))}
-    require('mac' in hosts, 'Missing Mac replay')
+    require(set(hosts)=={'mac','linux'}, 'Both Mac and Linux replays are required')
     buf = io.StringIO()
     out = csv.writer(buf, lineterminator='\n')
     out.writerow(['host', *KEYS, 'method','round','position','elapsed_ns','cpu_ticks','ticks_per_second'])

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mostar-graphs"
-version = "0.2.0rc3"
+version = "0.2.0"
 authors = [{name = "ethduke"}]
 description = "Construct bipartite graphs of prescribed Mostar index and check exact graph benchmarks"
 readme = "README.md"

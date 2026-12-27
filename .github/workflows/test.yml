@@ -37,3 +37,9 @@ jobs:
           python -m pip freeze | grep -i '^networkx==' > "$RUNNER_TEMP/runtime.txt"
           python -m pip install pip-audit
           python -m pip_audit --no-deps --disable-pip -r "$RUNNER_TEMP/runtime.txt"
+      - name: Validate CITATION.cff against CFF 1.2.0
+        if: matrix.python == '3.12'
+        run: |
+          python -m venv "$RUNNER_TEMP/citation"
+          "$RUNNER_TEMP/citation/bin/python" -m pip install cffconvert==2.0.0
+          "$RUNNER_TEMP/citation/bin/cffconvert" --validate --infile CITATION.cff

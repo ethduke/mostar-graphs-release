@@ -3,3 +3,4 @@ recursive-include tools *.py *.cpp
 recursive-include tests *.py
 recursive-include docs *.md *.json *.jsonl *.svg *.csv
 recursive-include examples *.gz
+include .github/workflows/holdout.yml
