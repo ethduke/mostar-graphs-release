@@ -1,5 +1,7 @@
 # mostar-graphs
 
+[**Try the interactive benchmark**](https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks) · [**Read “Two edges out of four billion”**](https://ethduke.github.io/mostar-graphs/)
+
 [**Version 0.2.0**](https://github.com/ethduke/mostar-graphs-release/releases/tag/v0.2.0) · [Benchmark results](docs/RERUN.md) · [6,400 timed calls](docs/rerun/calls.csv)
 
 [ethduke](https://orcid.org/0009-0009-3990-3016) · [Code under MIT](LICENSE) · [Data and documentation under CC BY 4.0](LICENSE-CC-BY-4.0.txt)
@@ -8,7 +10,10 @@ Generate bipartite graphs with a specified Mostar index and diameter 4 or 11.
 Calculate the exact index of a connected, simple, undirected graph.
 The library ignores edge weights.
 
-[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index) · [Research article](https://ethduke.github.io/mostar-entropy.html) · [Diameter 11 example](docs/RESEARCH-NOTE.md) · [Citation](CITATION.cff) · [Rights](NOTICE.md)
+In the Hugging Face Space, compare recorded times on Mac and Linux across six graph families.
+Change the sample size to see how often a random sample misses both contributing edges in the diameter 11 example.
+
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index) · [Enumeration paper and proof guide](https://ethduke.github.io/mostar-entropy.html) · [Diameter 11 example](docs/RESEARCH-NOTE.md) · [Citation](CITATION.cff) · [Rights](NOTICE.md)
 
 ## A test for sampling algorithms
 
