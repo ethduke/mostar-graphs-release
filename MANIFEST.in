@@ -1,0 +1,5 @@
+include CITATION.cff NOTICE.md LICENSE LICENSE-CC-BY-4.0.txt
+recursive-include tools *.py *.cpp
+recursive-include tests *.py
+recursive-include docs *.md *.json *.jsonl *.svg *.csv
+recursive-include examples *.gz

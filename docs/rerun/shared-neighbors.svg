@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="437" viewBox="0 0 900 437" role="img" aria-labelledby="title">
+<title id="title">Which method verifies the same graph faster?</title>
+<rect width="900" height="437" fill="#fffefa"/>
+<g font-family="Georgia, 'Times New Roman', serif">
+<text x="24" y="36" fill="#182e40" text-anchor="start" font-size="27">Which method verifies the same graph faster?</text>
+<text x="24" y="66" fill="#075579" text-anchor="start" font-size="18">564 vertices  ·  20,320 edges  ·  diameter 4  ·  Mostar index 16  ·  median milliseconds</text>
+<text x="24" y="115" fill="#182e40" text-anchor="start" font-size="18">Vertex order</text>
+<text x="338" y="97" fill="#075579" text-anchor="end" font-size="17">ethduke</text>
+<text x="338" y="117" fill="#075579" text-anchor="end" font-size="17">shared neighbors</text>
+<text x="436" y="115" fill="#a33c19" text-anchor="end" font-size="17">BFS</text>
+<line x1="468.00" y1="130" x2="468.00" y2="312" stroke="#ccd6df" stroke-width="1"/>
+<text x="468.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">0</text>
+<line x1="564.00" y1="130" x2="564.00" y2="312" stroke="#ccd6df" stroke-width="1"/>
+<text x="564.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">0.2</text>
+<line x1="660.00" y1="130" x2="660.00" y2="312" stroke="#ccd6df" stroke-width="1"/>
+<text x="660.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">0.4</text>
+<line x1="756.00" y1="130" x2="756.00" y2="312" stroke="#ccd6df" stroke-width="1"/>
+<text x="756.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">0.6</text>
+<line x1="852.00" y1="130" x2="852.00" y2="312" stroke="#ccd6df" stroke-width="1"/>
+<text x="852.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">0.8</text>
+<line x1="24.00" y1="130" x2="876.00" y2="130" stroke="#182e40" stroke-width="1"/>
+<text x="24" y="160" fill="#182e40" text-anchor="start" font-size="18">Mac · original</text>
+<text x="338" y="160" fill="#075579" text-anchor="end" font-size="18">0.506</text>
+<text x="436" y="160" fill="#a33c19" text-anchor="end" font-size="18">0.530</text>
+<line x1="710.77" y1="150" x2="722.51" y2="158" stroke="#718697" stroke-width="2"/>
+<circle cx="710.77" cy="150" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
+<rect x="717.51" y="153" width="10" height="10" fill="#a33c19"/>
+<text x="24" y="205" fill="#182e40" text-anchor="start" font-size="18">Mac · shuffle 1</text>
+<text x="338" y="205" fill="#075579" text-anchor="end" font-size="18">0.470</text>
+<text x="436" y="205" fill="#a33c19" text-anchor="end" font-size="18">0.577</text>
+<line x1="693.49" y1="195" x2="745.13" y2="203" stroke="#718697" stroke-width="2"/>
+<circle cx="693.49" cy="195" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
+<rect x="740.13" y="198" width="10" height="10" fill="#a33c19"/>
+<text x="24" y="250" fill="#182e40" text-anchor="start" font-size="18">Mac · shuffle 2</text>
+<text x="338" y="250" fill="#075579" text-anchor="end" font-size="18">0.462</text>
+<text x="436" y="250" fill="#a33c19" text-anchor="end" font-size="18">0.572</text>
+<line x1="689.94" y1="240" x2="742.60" y2="248" stroke="#718697" stroke-width="2"/>
+<circle cx="689.94" cy="240" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
+<rect x="737.60" y="243" width="10" height="10" fill="#a33c19"/>
+<text x="24" y="295" fill="#182e40" text-anchor="start" font-size="18">Mac · shuffle 3</text>
+<text x="338" y="295" fill="#075579" text-anchor="end" font-size="18">0.460</text>
+<text x="436" y="295" fill="#a33c19" text-anchor="end" font-size="18">0.573</text>
+<line x1="688.98" y1="285" x2="743.00" y2="293" stroke="#718697" stroke-width="2"/>
+<circle cx="688.98" cy="285" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
+<rect x="738.00" y="288" width="10" height="10" fill="#a33c19"/>
+<line x1="24.00" y1="313" x2="876.00" y2="313" stroke="#182e40" stroke-width="1"/>
+<text x="24" y="340" fill="#182e40" text-anchor="start" font-size="17">Circles show the shared-neighbor method from §4. Squares show breadth-first search (BFS).</text>
+<text x="24" y="369" fill="#075579" text-anchor="start" font-size="18">Separate Mac test  ·  10,000 vertices  ·  first adaptive scorer  ·  median of three calls</text>
+<text x="24" y="408" fill="#075579" text-anchor="start" font-size="22">Shared neighbors   0.383 s</text>
+<text x="463" y="408" fill="#a33c19" text-anchor="start" font-size="22">Breadth-first search   25.333 s</text>
+</g></svg>

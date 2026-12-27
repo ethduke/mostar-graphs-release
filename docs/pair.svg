@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 302" role="img" aria-labelledby="title desc">
+<title id="title">A change of two edges increases the Mostar index from 4 to 8.</title>
+<desc id="desc">Each vertex has the same degree and distance sum in both graphs. Two edges contribute two units each on the left. Four edges contribute two units each on the right.</desc>
+<rect width="840" height="302" fill="#fffefa"/>
+<path d="M20 1H820 M20 301H820 M420 20V280" stroke="#a6b3bf"/>
+<g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#192b3b">
+<text x="210" y="34" font-size="24" font-weight="bold">Mostar index 4</text>
+<line x1="102" x2="318" y1="128" y2="236" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="128" y2="182" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="74" y2="74" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="236" y2="236" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="236" y2="182" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="236" y2="128" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="182" y2="236" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="182" y2="182" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="182" y2="128" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="102" x2="318" y1="128" y2="74" stroke="#ad4321" stroke-width="4"/>
+<line x1="102" x2="318" y1="74" y2="128" stroke="#ad4321" stroke-width="4"/>
+<circle cx="102" cy="74" r="19" fill="#174f76" stroke="#174f76" stroke-width="2"/>
+<text x="102" y="81" font-size="21" fill="white">14</text>
+<text x="59" y="80" font-size="18" fill="#445a6b">v1</text>
+<circle cx="102" cy="128" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="102" y="135" font-size="21" fill="#192b3b">12</text>
+<text x="59" y="134" font-size="18" fill="#445a6b">v0</text>
+<circle cx="102" cy="182" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="102" y="189" font-size="21" fill="#192b3b">12</text>
+<text x="59" y="188" font-size="18" fill="#445a6b">v3</text>
+<circle cx="102" cy="236" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="102" y="243" font-size="21" fill="#192b3b">12</text>
+<text x="59" y="242" font-size="18" fill="#445a6b">v2</text>
+<circle cx="318" cy="74" r="19" fill="#174f76" stroke="#174f76" stroke-width="2"/>
+<text x="318" y="81" font-size="21" fill="white">14</text>
+<text x="361" y="80" font-size="18" fill="#445a6b">v4</text>
+<circle cx="318" cy="128" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="318" y="135" font-size="21" fill="#192b3b">12</text>
+<text x="361" y="134" font-size="18" fill="#445a6b">v7</text>
+<circle cx="318" cy="182" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="318" y="189" font-size="21" fill="#192b3b">12</text>
+<text x="361" y="188" font-size="18" fill="#445a6b">v6</text>
+<circle cx="318" cy="236" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="318" y="243" font-size="21" fill="#192b3b">12</text>
+<text x="361" y="242" font-size="18" fill="#445a6b">v5</text>
+<text x="210" y="285" fill="#933a1f" font-size="20">2 edges × 2 = 4</text>
+<text x="630" y="34" font-size="24" font-weight="bold">Mostar index 8</text>
+<line x1="522" x2="738" y1="128" y2="236" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="522" x2="738" y1="128" y2="182" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="522" x2="738" y1="236" y2="236" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="522" x2="738" y1="236" y2="182" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="522" x2="738" y1="236" y2="128" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="522" x2="738" y1="182" y2="236" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="522" x2="738" y1="182" y2="128" stroke="#98aabc" stroke-width="1.7"/>
+<line x1="522" x2="738" y1="128" y2="74" stroke="#ad4321" stroke-width="4"/>
+<line x1="522" x2="738" y1="74" y2="182" stroke="#ad4321" stroke-width="4"/>
+<line x1="522" x2="738" y1="74" y2="128" stroke="#ad4321" stroke-width="4"/>
+<line x1="522" x2="738" y1="182" y2="74" stroke="#ad4321" stroke-width="4"/>
+<circle cx="522" cy="74" r="19" fill="#174f76" stroke="#174f76" stroke-width="2"/>
+<text x="522" y="81" font-size="21" fill="white">14</text>
+<text x="479" y="80" font-size="18" fill="#445a6b">v1</text>
+<circle cx="522" cy="128" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="522" y="135" font-size="21" fill="#192b3b">12</text>
+<text x="479" y="134" font-size="18" fill="#445a6b">v0</text>
+<circle cx="522" cy="182" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="522" y="189" font-size="21" fill="#192b3b">12</text>
+<text x="479" y="188" font-size="18" fill="#445a6b">v3</text>
+<circle cx="522" cy="236" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="522" y="243" font-size="21" fill="#192b3b">12</text>
+<text x="479" y="242" font-size="18" fill="#445a6b">v2</text>
+<circle cx="738" cy="74" r="19" fill="#174f76" stroke="#174f76" stroke-width="2"/>
+<text x="738" y="81" font-size="21" fill="white">14</text>
+<text x="781" y="80" font-size="18" fill="#445a6b">v4</text>
+<circle cx="738" cy="128" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="738" y="135" font-size="21" fill="#192b3b">12</text>
+<text x="781" y="134" font-size="18" fill="#445a6b">v7</text>
+<circle cx="738" cy="182" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="738" y="189" font-size="21" fill="#192b3b">12</text>
+<text x="781" y="188" font-size="18" fill="#445a6b">v6</text>
+<circle cx="738" cy="236" r="19" fill="white" stroke="#174f76" stroke-width="2"/>
+<text x="738" y="243" font-size="21" fill="#192b3b">12</text>
+<text x="781" y="242" font-size="18" fill="#445a6b">v5</text>
+<text x="630" y="285" fill="#933a1f" font-size="20">4 edges × 2 = 8</text>
+</g></svg>

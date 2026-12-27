@@ -1,0 +1,109 @@
+"""Create self-contained vector charts using the archived timing records."""
+from html import escape
+from math import log10
+from statistics import median
+from holdout import FAMILIES, panel
+from replay import RUN, LABELS, family_groups, large, table
+
+INK, RULE, BLUE, RUST = "#182e40", "#ccd6df", "#075579", "#a33c19"
+
+
+class Chart:
+    def __init__(self, height, title, subtitle):
+        self.lines = [f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}" role="img" aria-labelledby="title">',
+                      f'<title id="title">{escape(title)}</title>',
+                      f'<rect width="900" height="{height}" fill="#fffefa"/>',
+                      """<g font-family="Georgia, 'Times New Roman', serif">"""]
+        self.text(24, 36, title, 27)
+        self.text(24, 66, subtitle, 18, BLUE)
+
+    def text(self,x,y,s,size=18,color=INK,anchor='start'):
+        self.lines.append(f'<text x="{x}" y="{y}" fill="{color}" text-anchor="{anchor}" font-size="{size}">{escape(str(s))}</text>')
+
+    def line(self,x,y,u,v,color=RULE,w=1):
+        self.lines.append(f'<line x1="{x:.2f}" y1="{y}" x2="{u:.2f}" y2="{v}" stroke="{color}" stroke-width="{w}"/>')
+
+    def dot(self,x,y,color,square=False):
+        if square:
+            self.lines.append(f'<rect x="{x-5:.2f}" y="{y-5}" width="10" height="10" fill="{color}"/>')
+        else:
+            self.lines.append(f'<circle cx="{x:.2f}" cy="{y}" r="5" fill="{color}" stroke="#fffefa" stroke-width="1"/>')
+
+    def svg(self):
+        return '\n'.join(self.lines+['</g></svg>'])+'\n'
+
+
+def ratios(hosts):
+    dual = 'linux' in hosts
+    rows = [('mac','Mac',BLUE)] + ([('linux','Linux VM',RUST)] if dual else [])
+    c = Chart(486, 'How does verification time vary by graph family?',
+              'CGTea time divided by mostar-graphs time  ·  24 graphs  ·  3 random orders per graph')
+    x = lambda t: 410+147*log10(t)
+    c.text(24,111,'Graph family')
+    for i,(_,title,color) in enumerate(rows):
+        c.text(292+i*90,111,title,17,color,'end')
+    for t in [1,3,10,30,100,300,1000]:
+        c.text(x(t),111,t,16,INK,'middle')
+        c.line(x(t),122,x(t),390,INK if t==1 else RULE)
+    c.line(24,122,876,122,INK)
+    for j,f in enumerate(('tree','cyclic','biclique','regular4','barbell','ladder')):
+        y=145+44*j
+        c.text(24,y+6,LABELS[f])
+        c.line(24,y+22,876,y+22)
+        for i,(key,_,color) in enumerate(rows):
+            points=[r for (name,n),r in panel(hosts[key]).items() if name==f]
+            mid=family_groups(hosts[key])[f]
+            c.text(292+i*90,y+6,f'{mid:.2f}',18,color,'end')
+            h=y+((-6 if i==0 else 6) if dual else 0)
+            c.line(x(min(points)),h,x(max(points)),h,color,2)
+            c.dot(x(mid),h,color,i==1)
+    c.text(24,418,'Each mark shows the geometric mean of four graph medians. Lines show the observed range.',17)
+    c.text(24,445,'The scale is logarithmic. A ratio above 1 favors mostar-graphs. Timings exclude input conversion.',17)
+    c.text(24,471,'Eight timed calls per layout  ·  CGTea C++ report and mostar-graphs C++17  ·  68–564 vertices',16,BLUE)
+    return c.svg()
+
+
+def paired(hosts):
+    cases=[(key, i) for key in ('mac','linux') if key in hosts for i in (range(2) if len(hosts)>1 else range(4))]
+    c=Chart(437, 'Which method verifies the same graph faster?',
+            '564 vertices  ·  20,320 edges  ·  diameter 4  ·  Mostar index 16  ·  median milliseconds')
+    c.text(24,115,'Vertex order')
+    c.text(338,97,'ethduke',17,BLUE,'end')
+    c.text(338,117,'shared neighbors',17,BLUE,'end')
+    c.text(436,115,'BFS',17,RUST,'end')
+    pairs=[]
+    for key,layout in cases:
+        r,=[r for r in hosts[key] if r['n']==564 and r['layout']==layout]
+        pairs.append([median(r['wall'][k])/1e6 for k in ('current','disabled')])
+    span=max(max(v) for v in pairs)
+    step=next(k for k in (.1,.2,.25,.5,1,2,5,10) if 4*k>=span)
+    x=lambda z:468+96*z/step
+    for i in range(5):
+        c.line(x(i*step),130,x(i*step),312)
+        c.text(x(i*step),115,f'{i*step:g}',16,INK,'middle')
+    c.line(24,130,876,130,INK)
+    for j,((key,layout),(a,b)) in enumerate(zip(cases,pairs)):
+        y=154+45*j
+        host='Mac' if key=='mac' else 'Linux VM'
+        c.text(24,y+6,host+(' · original' if not layout else f' · shuffle {layout}'))
+        c.text(338,y+6,f'{a:.3f}',18,BLUE,'end')
+        c.text(436,y+6,f'{b:.3f}',18,RUST,'end')
+        c.line(x(a),y-4,x(b),y+4,'#718697',2)
+        c.dot(x(a),y-4,BLUE)
+        c.dot(x(b),y+4,RUST,True)
+    c.line(24,313,876,313,INK)
+    c.text(24,340,'Circles show the shared-neighbor method from §4. Squares show breadth-first search (BFS).',17)
+    c.text(24,369,'Separate Mac test  ·  10,000 vertices  ·  first adaptive scorer  ·  median of three calls',18,BLUE)
+    t=large()
+    c.text(24,408,f"Shared neighbors   {t['formula']:.3f} s",22,BLUE)
+    c.text(463,408,f"Breadth-first search   {t['direct']:.3f} s",22,RUST)
+    return c.svg()
+
+
+def figures(hosts):
+    return {RUN/'families.svg':ratios(hosts), RUN/'shared-neighbors.svg':paired(hosts)}
+
+
+if __name__=='__main__':
+    for path,content in figures(table()[0]).items():
+        path.write_text(content)

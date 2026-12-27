@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mostar-graphs"
+version = "0.2.0rc3"
+authors = [{name = "ethduke"}]
+description = "Construct bipartite graphs of prescribed Mostar index and check exact graph benchmarks"
+readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-CC-BY-4.0.txt", "NOTICE.md"]
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.2,<4"]
+keywords = ["Mostar index", "graph theory", "bipartite graphs", "enumeration"]
+classifiers = ["Development Status :: 3 - Alpha", "Topic :: Scientific/Engineering :: Mathematics"]
+
+[project.urls]
+Repository = "https://github.com/ethduke/mostar-graphs-release"
+Research = "https://ethduke.github.io/mostar-entropy.html"
+
+[project.scripts]
+mostar-graphs = "mostar_graphs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+
+[tool.setuptools.package-data]
+mostar_graphs = ["data/*", "_score.cpp"]

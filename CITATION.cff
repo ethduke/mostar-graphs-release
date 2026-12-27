@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite this software and the underlying construction when using these graphs."
+title: "mostar-graphs: Constrained bipartite graph generation and exact Mostar-index computation"
+type: software
+repository-code: "https://github.com/ethduke/mostar-graphs-release"
+license:
+  - MIT
+  - CC-BY-4.0
+version: "0.2.0rc3"
+authors:
+  - family-names: ethduke
+    orcid: "https://orcid.org/0009-0009-3990-3016"
+abstract: >-
+  Python tools for constructing connected bipartite graphs with prescribed
+  Mostar index at diameters four and eleven. Includes compact certified graphs,
+  exact unweighted scoring, a census of 5,015 graphs, matched examples,
+  six auxiliary distance tests and raw measurements on 24 graphs.
+keywords:
+  - graph enumeration
+  - bipartite graphs
+  - Mostar index
+  - reproducibility
+references:
+  - type: generic
+    title: "Sharp Asymptotic Enumeration of Bipartite Graphs with Sublinear Mostar Index Without Diameter Restrictions"
+    authors:
+      - family-names: ethduke
+        orcid: "https://orcid.org/0009-0009-3990-3016"
+    year: 2026
+    url: "https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index"
