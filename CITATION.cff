@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite this software and the underlying construction when using these graphs."
+message: >-
+  Please cite the software and the underlying construction.
+  MIT covers the code. Credit ethduke under CC BY 4.0 for the graph data,
+  measurements, figures and documentation. See NOTICE.md for details.
 title: "mostar-graphs: Constrained bipartite graph generation and exact Mostar-index computation"
 type: software
 repository-code: "https://github.com/ethduke/mostar-graphs-release"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 version: "0.2.0rc3"
 authors:
   - family-names: ethduke
