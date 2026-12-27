@@ -50,6 +50,7 @@ The enumeration theorem does not predict execution time.
 We compared two builds of the same C++ scorer. One used **ethduke · shared neighbors**. The other used breadth-first search (BFS).
 The shared-neighbor method had the lower median on all 16 cyclic layouts per computer.
 Across the 12 shuffled cyclic layouts, the observed BFS to shared-neighbor time ratios ranged from 1.20 to 1.30 on Mac and 2.00 to 5.06 on Linux.
+Taking the median ratio across shuffles per graph, the geometric mean for the four graphs was 1.25 on Mac and 2.78 on Linux.
 The earlier Mac run favored BFS on one layout. Small differences can change between runs.
 
 ![Four orders of the largest cyclic graph on both computers. The lower comparison uses a separate 10,000-vertex graph.](rerun/shared-neighbors.svg)
@@ -73,6 +74,7 @@ CGTea was not part of this comparison.
 | GitHub Actions, Ubuntu 24.04 VM | Intel Xeon Platinum 8370C, x86-64 | GCC 13.3 | 3.12.16 |
 
 The same team ran both tests. Both used C++17, `-O3 -DNDEBUG`, NetworkX 3.5 and Boost 1.85.
+See the [Linux verification run](https://github.com/ethduke/mostar-graphs-release/actions/runs/52141270836).
 The [manual Linux workflow](../.github/workflows/holdout.yml) checks the Boost digest and the CGTea revision before timing.
 The SHA-256 digest of the Linux JSONL file is `c32d9bc27368c5e17db791c1f3dc44a5595d673487e15293c9be119fa19761ea`.
 

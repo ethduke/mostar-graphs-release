@@ -1,76 +1,81 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="567" viewBox="0 0 900 567" role="img" aria-labelledby="title">
-<title id="title">Which method verifies the same graph faster?</title>
-<rect width="900" height="567" fill="#fffefa"/>
-<g font-family="Georgia, 'Times New Roman', serif">
-<text x="24" y="36" fill="#182e40" text-anchor="start" font-size="27">Which method verifies the same graph faster?</text>
-<text x="24" y="66" fill="#075579" text-anchor="start" font-size="18">564 vertices  ·  20,320 edges  ·  diameter 4  ·  Mostar index 16  ·  median milliseconds</text>
-<text x="24" y="115" fill="#182e40" text-anchor="start" font-size="18">Vertex order</text>
-<text x="338" y="97" fill="#075579" text-anchor="end" font-size="17">ethduke</text>
-<text x="338" y="117" fill="#075579" text-anchor="end" font-size="17">shared neighbors</text>
-<text x="436" y="115" fill="#a33c19" text-anchor="end" font-size="17">BFS</text>
-<line x1="468.00" y1="130" x2="468.00" y2="442" stroke="#ccd6df" stroke-width="1"/>
-<text x="468.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">0</text>
-<line x1="564.00" y1="130" x2="564.00" y2="442" stroke="#ccd6df" stroke-width="1"/>
-<text x="564.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">0.5</text>
-<line x1="660.00" y1="130" x2="660.00" y2="442" stroke="#ccd6df" stroke-width="1"/>
-<text x="660.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">1</text>
-<line x1="756.00" y1="130" x2="756.00" y2="442" stroke="#ccd6df" stroke-width="1"/>
-<text x="756.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">1.5</text>
-<line x1="852.00" y1="130" x2="852.00" y2="442" stroke="#ccd6df" stroke-width="1"/>
-<text x="852.0" y="115" fill="#182e40" text-anchor="middle" font-size="16">2</text>
-<line x1="24.00" y1="130" x2="876.00" y2="130" stroke="#182e40" stroke-width="1"/>
-<text x="24" y="157" fill="#182e40" text-anchor="start" font-size="18">Mac · original</text>
-<text x="338" y="157" fill="#075579" text-anchor="end" font-size="18">0.506</text>
-<text x="436" y="157" fill="#a33c19" text-anchor="end" font-size="18">0.530</text>
-<line x1="565.11" y1="147" x2="569.80" y2="155" stroke="#718697" stroke-width="2"/>
-<circle cx="565.11" cy="147" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="564.80" y="150" width="10" height="10" fill="#a33c19"/>
-<text x="24" y="195" fill="#182e40" text-anchor="start" font-size="18">Mac · shuffle 1</text>
-<text x="338" y="195" fill="#075579" text-anchor="end" font-size="18">0.470</text>
-<text x="436" y="195" fill="#a33c19" text-anchor="end" font-size="18">0.577</text>
-<line x1="558.20" y1="185" x2="578.85" y2="193" stroke="#718697" stroke-width="2"/>
-<circle cx="558.20" cy="185" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="573.85" y="188" width="10" height="10" fill="#a33c19"/>
-<text x="24" y="233" fill="#182e40" text-anchor="start" font-size="18">Mac · shuffle 2</text>
-<text x="338" y="233" fill="#075579" text-anchor="end" font-size="18">0.462</text>
-<text x="436" y="233" fill="#a33c19" text-anchor="end" font-size="18">0.572</text>
-<line x1="556.78" y1="223" x2="577.84" y2="231" stroke="#718697" stroke-width="2"/>
-<circle cx="556.78" cy="223" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="572.84" y="226" width="10" height="10" fill="#a33c19"/>
-<text x="24" y="271" fill="#182e40" text-anchor="start" font-size="18">Mac · shuffle 3</text>
-<text x="338" y="271" fill="#075579" text-anchor="end" font-size="18">0.460</text>
-<text x="436" y="271" fill="#a33c19" text-anchor="end" font-size="18">0.573</text>
-<line x1="556.39" y1="261" x2="578.00" y2="269" stroke="#718697" stroke-width="2"/>
-<circle cx="556.39" cy="261" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="573.00" y="264" width="10" height="10" fill="#a33c19"/>
-<text x="24" y="316" fill="#182e40" text-anchor="start" font-size="18">Linux VM · original</text>
-<text x="338" y="316" fill="#075579" text-anchor="end" font-size="18">0.464</text>
-<text x="436" y="316" fill="#a33c19" text-anchor="end" font-size="18">1.638</text>
-<line x1="557.18" y1="306" x2="782.45" y2="314" stroke="#718697" stroke-width="2"/>
-<circle cx="557.18" cy="306" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="777.45" y="309" width="10" height="10" fill="#a33c19"/>
-<text x="24" y="354" fill="#182e40" text-anchor="start" font-size="18">Linux VM · shuffle 1</text>
-<text x="338" y="354" fill="#075579" text-anchor="end" font-size="18">0.359</text>
-<text x="436" y="354" fill="#a33c19" text-anchor="end" font-size="18">1.768</text>
-<line x1="537.02" y1="344" x2="807.46" y2="352" stroke="#718697" stroke-width="2"/>
-<circle cx="537.02" cy="344" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="802.46" y="347" width="10" height="10" fill="#a33c19"/>
-<text x="24" y="392" fill="#182e40" text-anchor="start" font-size="18">Linux VM · shuffle 2</text>
-<text x="338" y="392" fill="#075579" text-anchor="end" font-size="18">0.350</text>
-<text x="436" y="392" fill="#a33c19" text-anchor="end" font-size="18">1.764</text>
-<line x1="535.11" y1="382" x2="806.68" y2="390" stroke="#718697" stroke-width="2"/>
-<circle cx="535.11" cy="382" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="801.68" y="385" width="10" height="10" fill="#a33c19"/>
-<text x="24" y="430" fill="#182e40" text-anchor="start" font-size="18">Linux VM · shuffle 3</text>
-<text x="338" y="430" fill="#075579" text-anchor="end" font-size="18">0.350</text>
-<text x="436" y="430" fill="#a33c19" text-anchor="end" font-size="18">1.770</text>
-<line x1="535.12" y1="420" x2="807.79" y2="428" stroke="#718697" stroke-width="2"/>
-<circle cx="535.12" cy="420" r="5" fill="#075579" stroke="#fffefa" stroke-width="1"/>
-<rect x="802.79" y="423" width="10" height="10" fill="#a33c19"/>
-<line x1="24.00" y1="286" x2="876.00" y2="286" stroke="#ccd6df" stroke-width="1"/>
-<line x1="24.00" y1="443" x2="876.00" y2="443" stroke="#182e40" stroke-width="1"/>
-<text x="24" y="470" fill="#182e40" text-anchor="start" font-size="17">Circles show the shared-neighbor method from §4. Squares show breadth-first search (BFS).</text>
-<text x="24" y="499" fill="#075579" text-anchor="start" font-size="18">Separate Mac test  ·  10,000 vertices  ·  first adaptive scorer  ·  median of three calls</text>
-<text x="24" y="538" fill="#075579" text-anchor="start" font-size="22">Shared neighbors   0.383 s</text>
-<text x="463" y="538" fill="#a33c19" text-anchor="start" font-size="22">Breadth-first search   25.333 s</text>
+<title id="title">Shared neighbors and breadth-first search on one cyclic graph</title>
+<rect width="900" height="567" fill="#ffffff"/>
+<g font-family="'Latin Modern Roman', 'CMU Serif', 'Computer Modern', 'STIX Two Text', 'Times New Roman', serif">
+<line x1="24.00" y1="10" x2="876.00" y2="10" stroke="#1a2029" stroke-width="1.4"/>
+<text x="24" y="42" fill="#1a2029" text-anchor="start" font-size="26">Shared neighbors and breadth-first search on one cyclic graph</text>
+<text x="24" y="69" fill="#1a2029" text-anchor="start" font-size="18">564 vertices  ·  20,320 edges  ·  diameter 4  ·  Mostar index 16  ·  median milliseconds</text>
+<line x1="24.00" y1="81" x2="876.00" y2="81" stroke="#1a2029" stroke-width="0.8"/>
+<text x="24" y="115" fill="#1a2029" text-anchor="start" font-size="18">Vertex order</text>
+<circle cx="192.00" cy="109" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="382.00" y="104" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="338" y="115" fill="#184d70" text-anchor="end" font-size="17">Shared neighbors</text>
+<text x="436" y="115" fill="#86364b" text-anchor="end" font-size="17">BFS</text>
+<line x1="468.00" y1="130" x2="468.00" y2="442" stroke="#d9dddf" stroke-width="1"/>
+<text x="468.0" y="115" fill="#1a2029" text-anchor="middle" font-size="16">0</text>
+<line x1="564.00" y1="130" x2="564.00" y2="442" stroke="#d9dddf" stroke-width="1"/>
+<text x="564.0" y="115" fill="#1a2029" text-anchor="middle" font-size="16">0.5</text>
+<line x1="660.00" y1="130" x2="660.00" y2="442" stroke="#d9dddf" stroke-width="1"/>
+<text x="660.0" y="115" fill="#1a2029" text-anchor="middle" font-size="16">1</text>
+<line x1="756.00" y1="130" x2="756.00" y2="442" stroke="#d9dddf" stroke-width="1"/>
+<text x="756.0" y="115" fill="#1a2029" text-anchor="middle" font-size="16">1.5</text>
+<line x1="852.00" y1="130" x2="852.00" y2="442" stroke="#d9dddf" stroke-width="1"/>
+<text x="852.0" y="115" fill="#1a2029" text-anchor="middle" font-size="16">2</text>
+<line x1="24.00" y1="130" x2="876.00" y2="130" stroke="#1a2029" stroke-width="1"/>
+<text x="24" y="157" fill="#1a2029" text-anchor="start" font-size="18">Mac · original</text>
+<text x="338" y="157" fill="#184d70" text-anchor="end" font-size="18">0.506</text>
+<text x="436" y="157" fill="#86364b" text-anchor="end" font-size="18">0.530</text>
+<line x1="565.11" y1="146" x2="569.80" y2="156" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="565.11" cy="146" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="564.80" y="151" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="24" y="195" fill="#1a2029" text-anchor="start" font-size="18">Mac · shuffle 1</text>
+<text x="338" y="195" fill="#184d70" text-anchor="end" font-size="18">0.470</text>
+<text x="436" y="195" fill="#86364b" text-anchor="end" font-size="18">0.577</text>
+<line x1="558.20" y1="184" x2="578.85" y2="194" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="558.20" cy="184" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="573.85" y="189" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="24" y="233" fill="#1a2029" text-anchor="start" font-size="18">Mac · shuffle 2</text>
+<text x="338" y="233" fill="#184d70" text-anchor="end" font-size="18">0.462</text>
+<text x="436" y="233" fill="#86364b" text-anchor="end" font-size="18">0.572</text>
+<line x1="556.78" y1="222" x2="577.84" y2="232" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="556.78" cy="222" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="572.84" y="227" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="24" y="271" fill="#1a2029" text-anchor="start" font-size="18">Mac · shuffle 3</text>
+<text x="338" y="271" fill="#184d70" text-anchor="end" font-size="18">0.460</text>
+<text x="436" y="271" fill="#86364b" text-anchor="end" font-size="18">0.573</text>
+<line x1="556.39" y1="260" x2="578.00" y2="270" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="556.39" cy="260" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="573.00" y="265" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="24" y="316" fill="#1a2029" text-anchor="start" font-size="18">Linux VM · original</text>
+<text x="338" y="316" fill="#184d70" text-anchor="end" font-size="18">0.464</text>
+<text x="436" y="316" fill="#86364b" text-anchor="end" font-size="18">1.638</text>
+<line x1="557.18" y1="305" x2="782.45" y2="315" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="557.18" cy="305" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="777.45" y="310" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="24" y="354" fill="#1a2029" text-anchor="start" font-size="18">Linux VM · shuffle 1</text>
+<text x="338" y="354" fill="#184d70" text-anchor="end" font-size="18">0.359</text>
+<text x="436" y="354" fill="#86364b" text-anchor="end" font-size="18">1.768</text>
+<line x1="537.02" y1="343" x2="807.46" y2="353" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="537.02" cy="343" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="802.46" y="348" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="24" y="392" fill="#1a2029" text-anchor="start" font-size="18">Linux VM · shuffle 2</text>
+<text x="338" y="392" fill="#184d70" text-anchor="end" font-size="18">0.350</text>
+<text x="436" y="392" fill="#86364b" text-anchor="end" font-size="18">1.764</text>
+<line x1="535.11" y1="381" x2="806.68" y2="391" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="535.11" cy="381" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="801.68" y="386" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<text x="24" y="430" fill="#1a2029" text-anchor="start" font-size="18">Linux VM · shuffle 3</text>
+<text x="338" y="430" fill="#184d70" text-anchor="end" font-size="18">0.350</text>
+<text x="436" y="430" fill="#86364b" text-anchor="end" font-size="18">1.770</text>
+<line x1="535.12" y1="419" x2="807.79" y2="429" stroke="#8b9399" stroke-width="1.6"/>
+<circle cx="535.12" cy="419" r="5" fill="#184d70" stroke="#ffffff" stroke-width="1"/>
+<rect x="802.79" y="424" width="10" height="10" fill="white" stroke="#86364b" stroke-width="2"/>
+<line x1="24.00" y1="286" x2="876.00" y2="286" stroke="#d9dddf" stroke-width="1"/>
+<line x1="24.00" y1="443" x2="876.00" y2="443" stroke="#1a2029" stroke-width="1.3"/>
+<text x="24" y="470" fill="#1a2029" text-anchor="start" font-size="17">Each point is the median of eight timed calls. Only the shared-neighbor shortcut changes.</text>
+<line x1="24.00" y1="485" x2="876.00" y2="485" stroke="#1a2029" stroke-width="0.8"/>
+<text x="24" y="508" fill="#1a2029" text-anchor="start" font-size="18">Separate Mac test  ·  10,000 vertices  ·  first adaptive scorer  ·  median of three calls</text>
+<text x="24" y="542" fill="#184d70" text-anchor="start" font-size="22">Shared neighbors   0.383 s</text>
+<text x="463" y="542" fill="#86364b" text-anchor="start" font-size="22">Breadth-first search   25.333 s</text>
+<line x1="24.00" y1="556" x2="876.00" y2="556" stroke="#1a2029" stroke-width="1.3"/>
 </g></svg>

@@ -8,6 +8,8 @@ type: software
 repository-code: "https://github.com/ethduke/mostar-graphs-release"
 license: MIT
 version: "0.2.0"
+date-released: "2026-12-27"
+url: "https://github.com/ethduke/mostar-graphs-release/releases/tag/v0.2.0"
 authors:
   - family-names: ethduke
     orcid: "https://orcid.org/0009-0009-3990-3016"

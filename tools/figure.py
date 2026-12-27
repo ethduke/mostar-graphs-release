@@ -5,17 +5,19 @@ from statistics import median
 from holdout import FAMILIES, panel
 from replay import RUN, LABELS, family_groups, large, table
 
-INK, RULE, BLUE, RUST = "#182e40", "#ccd6df", "#075579", "#a33c19"
+INK, RULE, BLUE, RUST = "#1a2029", "#d9dddf", "#184d70", "#86364b"
 
 
 class Chart:
     def __init__(self, height, title, subtitle):
         self.lines = [f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{height}" viewBox="0 0 900 {height}" role="img" aria-labelledby="title">',
                       f'<title id="title">{escape(title)}</title>',
-                      f'<rect width="900" height="{height}" fill="#fffefa"/>',
-                      """<g font-family="Georgia, 'Times New Roman', serif">"""]
-        self.text(24, 36, title, 27)
-        self.text(24, 66, subtitle, 18, BLUE)
+                      f'<rect width="900" height="{height}" fill="#ffffff"/>',
+                      """<g font-family="'Latin Modern Roman', 'CMU Serif', 'Computer Modern', 'STIX Two Text', 'Times New Roman', serif">"""]
+        self.line(24, 10, 876, 10, INK, 1.4)
+        self.text(24, 42, title, 26)
+        self.text(24, 69, subtitle, 18)
+        self.line(24, 81, 876, 81, INK, .8)
 
     def text(self,x,y,s,size=18,color=INK,anchor='start'):
         self.lines.append(f'<text x="{x}" y="{y}" fill="{color}" text-anchor="{anchor}" font-size="{size}">{escape(str(s))}</text>')
@@ -25,9 +27,9 @@ class Chart:
 
     def dot(self,x,y,color,square=False):
         if square:
-            self.lines.append(f'<rect x="{x-5:.2f}" y="{y-5}" width="10" height="10" fill="{color}"/>')
+            self.lines.append(f'<rect x="{x-5:.2f}" y="{y-5}" width="10" height="10" fill="white" stroke="{color}" stroke-width="2"/>')
         else:
-            self.lines.append(f'<circle cx="{x:.2f}" cy="{y}" r="5" fill="{color}" stroke="#fffefa" stroke-width="1"/>')
+            self.lines.append(f'<circle cx="{x:.2f}" cy="{y}" r="5" fill="{color}" stroke="#ffffff" stroke-width="1"/>')
 
     def svg(self):
         return '\n'.join(self.lines+['</g></svg>'])+'\n'
@@ -35,12 +37,13 @@ class Chart:
 
 def ratios(hosts):
     rows = [('mac','Mac',BLUE), ('linux','Linux VM',RUST)]
-    c = Chart(486, 'How does verification time vary by graph family?',
-              'CGTea time divided by mostar-graphs time  ·  24 graphs  ·  3 random orders per graph')
+    c = Chart(486, 'Verification time by graph family',
+              'CGTea time / mostar-graphs time   ·   24 graphs   ·   3 shuffled vertex orders per graph')
     x = lambda t: 410+147*log10(t)
     c.text(24,111,'Graph family')
     for i,(_,title,color) in enumerate(rows):
-        c.text(292+i*90,111,title,17,color,'end')
+        c.dot(229 if not i else 300,105,color,bool(i))
+        c.text(275+i*107,111,title,17,color,'end')
     for t in [1,3,10,30,100,300,1000]:
         c.text(x(t),111,t,16,INK,'middle')
         c.line(x(t),122,x(t),390,INK if t==1 else RULE)
@@ -48,11 +51,12 @@ def ratios(hosts):
     for j,f in enumerate(('tree','cyclic','biclique','regular4','barbell','ladder')):
         y=145+44*j
         c.text(24,y+6,LABELS[f])
-        c.line(24,y+22,876,y+22)
+        if j == 5:
+            c.line(24,y+22,876,y+22,INK,1.3)
         for i,(key,_,color) in enumerate(rows):
             points=[r for (name,n),r in panel(hosts[key]).items() if name==f]
             mid=family_groups(hosts[key])[f]
-            c.text(292+i*90,y+6,f'{mid:.2f}',18,color,'end')
+            c.text(275+i*107,y+6,f'{mid:.2f}',18,color,'end')
             h=y+(-6 if i==0 else 6)
             c.line(x(min(points)),h,x(max(points)),h,color,2)
             c.dot(x(mid),h,color,i==1)
@@ -64,11 +68,12 @@ def ratios(hosts):
 
 def paired(hosts):
     cases=[(key, i) for key in ('mac','linux') for i in range(4)]
-    c=Chart(567, 'Which method verifies the same graph faster?',
+    c=Chart(567, 'Shared neighbors and breadth-first search on one cyclic graph',
             '564 vertices  ·  20,320 edges  ·  diameter 4  ·  Mostar index 16  ·  median milliseconds')
     c.text(24,115,'Vertex order')
-    c.text(338,97,'ethduke',17,BLUE,'end')
-    c.text(338,117,'shared neighbors',17,BLUE,'end')
+    c.dot(192,109,BLUE)
+    c.dot(387,109,RUST,True)
+    c.text(338,115,'Shared neighbors',17,BLUE,'end')
     c.text(436,115,'BFS',17,RUST,'end')
     pairs=[]
     for key,layout in cases:
@@ -87,16 +92,18 @@ def paired(hosts):
         c.text(24,y+6,host+(' · original' if not layout else f' · shuffle {layout}'))
         c.text(338,y+6,f'{a:.3f}',18,BLUE,'end')
         c.text(436,y+6,f'{b:.3f}',18,RUST,'end')
-        c.line(x(a),y-4,x(b),y+4,'#718697',2)
-        c.dot(x(a),y-4,BLUE)
-        c.dot(x(b),y+4,RUST,True)
+        c.line(x(a),y-5,x(b),y+5,'#8b9399',1.6)
+        c.dot(x(a),y-5,BLUE)
+        c.dot(x(b),y+5,RUST,True)
     c.line(24,286,876,286)
-    c.line(24,443,876,443,INK)
-    c.text(24,470,'Circles show the shared-neighbor method from §4. Squares show breadth-first search (BFS).',17)
-    c.text(24,499,'Separate Mac test  ·  10,000 vertices  ·  first adaptive scorer  ·  median of three calls',18,BLUE)
+    c.line(24,443,876,443,INK,1.3)
+    c.text(24,470,'Each point is the median of eight timed calls. Only the shared-neighbor shortcut changes.',17)
+    c.line(24,485,876,485,INK,.8)
+    c.text(24,508,'Separate Mac test  ·  10,000 vertices  ·  first adaptive scorer  ·  median of three calls',18,INK)
     t=large()
-    c.text(24,538,f"Shared neighbors   {t['formula']:.3f} s",22,BLUE)
-    c.text(463,538,f"Breadth-first search   {t['direct']:.3f} s",22,RUST)
+    c.text(24,542,f"Shared neighbors   {t['formula']:.3f} s",22,BLUE)
+    c.text(463,542,f"Breadth-first search   {t['direct']:.3f} s",22,RUST)
+    c.line(24,556,876,556,INK,1.3)
     return c.svg()
 
 
