@@ -2,7 +2,7 @@
 
 [**Try the interactive benchmark**](https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks) · [**Read “Two edges out of four billion”**](https://ethduke.github.io/mostar-graphs/)
 
-[**Version 0.2.0**](https://github.com/ethduke/mostar-graphs-release/releases/tag/v0.2.0) · [Benchmark results](docs/RERUN.md) · [6,400 timed calls](docs/rerun/calls.csv)
+[**Version 0.2.0**](https://github.com/ethduke/mostar-graphs-release/releases/tag/v0.2.0) · [Zenodo DOI · 10.5281/zenodo.25700192](https://doi.org/10.5281/zenodo.25700192) · [Benchmark results](docs/RERUN.md) · [6,400 timed calls](docs/rerun/calls.csv)
 
 [ethduke](https://orcid.org/0009-0009-3990-3016) · [Code under MIT](LICENSE) · [Data and documentation under CC BY 4.0](LICENSE-CC-BY-4.0.txt)
 
