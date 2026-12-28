@@ -1,19 +1,42 @@
 # mostar-graphs
 
-[**Try the interactive benchmark**](https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks) · [**Read “Two edges out of four billion”**](https://ethduke.github.io/mostar-graphs/)
+**C++17 backend for exact Mostar scores · Python API for constrained graph generation**
 
-[**Version 0.2.0**](https://github.com/ethduke/mostar-graphs-release/releases/tag/v0.2.0) · [Zenodo DOI · 10.5281/zenodo.25700192](https://doi.org/10.5281/zenodo.25700192) · [Benchmark results](docs/RERUN.md) · [6,400 timed calls](docs/rerun/calls.csv)
+[Run the C++17 scorer](#run-the-c17-scorer) · [C++ source](src/mostar_graphs/_score.cpp) · [Compare with CGTea](#how-does-mostar-graphs-compare-with-cgtea) · [Interactive benchmark](https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks) · [Two edges out of four billion](https://ethduke.github.io/mostar-graphs/)
 
-[ethduke](https://orcid.org/0009-0009-3990-3016) · [Code under MIT](LICENSE) · [Data and documentation under CC BY 4.0](LICENSE-CC-BY-4.0.txt)
+Use this research library to generate bipartite graphs with a specified Mostar index and diameter 4 or 11.
+Score connected, simple, undirected graphs. The library ignores edge weights.
 
-Generate bipartite graphs with a specified Mostar index and diameter 4 or 11.
-Calculate the exact index of a connected, simple, undirected graph.
-The library ignores edge weights.
+| Task | Implementation | Example |
+|---|---|---|
+| Compute a score from packed edges | [C++17 backend](src/mostar_graphs/_score.cpp) for up to 10,000 vertices | [Compare 24 graphs with CGTea](docs/RERUN.md) |
+| Generate and verify a compact diameter-11 graph | [Python generator and distance certificate](docs/STATIONS.md) | [260,000 vertices and an index of 4](docs/RESEARCH-NOTE.md) |
 
-In the Hugging Face Space, compare recorded times on Mac and Linux across six graph families.
-Change the sample size to see how often a random sample misses both contributing edges in the diameter 11 example.
+## Run the C++17 scorer
 
-[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index) · [Enumeration paper and proof guide](https://ethduke.github.io/mostar-entropy.html) · [Diameter 11 example](docs/RESEARCH-NOTE.md) · [Citation](CITATION.cff) · [Rights](NOTICE.md)
+Use Python 3.10 or later. For native scoring on Linux or macOS, provide a C++17 compiler named `c++` on your path.
+Run these commands from the source directory.
+
+```sh
+python -m pip install .
+mostar-graphs verify --cores
+```
+
+Pack the edges once. Call `measure_native` to get the exact score and the method that the backend selected.
+
+```python
+from mostar_graphs import generate, measure_native, pack
+
+graph = generate(n=400, p=16, diameter=4, seed=0)
+packed = pack(graph)
+stats, method = measure_native(packed)
+print(stats, method)
+# Stats(n=400, edges=10394, diameter=4, mostar=16) shared_neighbors
+```
+
+The first native call compiles and loads the scorer. Reuse `packed` for repeated calls.
+The [benchmark timings](docs/RERUN.md) exclude compilation, graph generation and packing.
+The Python generator and verifier also work without a C++ compiler.
 
 ## A test for sampling algorithms
 
@@ -21,6 +44,12 @@ The [diameter 11 example](docs/RESEARCH-NOTE.md) uses the construction in Sectio
 Only two of its 4,167,801,551 edges contribute to the index.
 Use the compact graph to check if a sampling algorithm misses these edges and returns 0.
 The exact answer is 4.
+
+![Only two edges connect groups with different distance sums. Each contributes two to the Mostar index. All 4,167,801,549 other edges contribute zero.](docs/two-edges.svg)
+
+Blue and teal distinguish the two distance sums in this graph. Each red edge joins vertices with sums of 1,494,968 and 1,494,970.
+Their difference is 2. The two red edges contribute 4 in total.
+[Change the sample size in the Space](https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks) to see the probability of missing both.
 
 ## How the index works
 
@@ -33,15 +62,6 @@ Each vertex contributes +1, 0 or −1 to the difference before we take its absol
 ![Two graphs with the same vertex degrees and distance sums have Mostar indices 4 and 8.](docs/pair.svg)
 
 Each circle shows a distance sum. Each thick edge contributes 2. All other edges contribute 0.
-
-## Install and check the library
-
-Use Python 3.10 or later. Run these commands from the source directory.
-
-```sh
-python -m pip install .
-mostar-graphs verify --cores
-```
 
 ## Generate a graph
 
@@ -75,13 +95,14 @@ A failed attempt does not prove that no such graph exists.
 
 Use `census()` to read 5,015 connected bipartite graphs with 2 to 10 vertices.
 Each graph has a reference index and diameter.
-Use `measure(graph, method="native")` for the optional C++17 implementation on Linux or macOS.
-This implementation accepts up to 10,000 vertices. Use `pack(graph)` to reuse the same edges.
+Use `measure(graph, method="native")` to request the C++17 scorer when you only need the graph statistics.
 
-## Which algorithm is ours?
+## How the C++17 backend selects a method
+
+The backend checks the graph structure. It can count subtree sizes on trees, use shared neighbors on suitable bipartite graphs, or run breadth-first search (BFS).
 
 **Shared neighbors** is our [C++17 implementation](src/mostar_graphs/_score.cpp#L110-L169) of the distance calculation in [Section 4 of ethduke’s preprint](https://ethduke.github.io/mostar-entropy.pdf#page=7).
-**Baseline BFS** is the same scorer with this shortcut disabled.
+**Packed BFS** is the same scorer with this shortcut disabled.
 Both compute the exact Mostar index.
 The preprint counts graphs. The timings below measure our implementation.
 
@@ -119,8 +140,7 @@ This separate test used one graph and a different BFS implementation. It did not
 
 [CGTea’s C++ report](https://github.com/rostam/CGTea/blob/c8e341d809a581fb2c34ff17d814af09c564fe61/reports/MostarIndex.cpp) computes all distances with Floyd–Warshall.
 It then checks every vertex for each edge.
-[Our C++17 scorer](src/mostar_graphs/_score.cpp#L377-L418) uses distance sums.
-It can use subtree sizes on trees, shared neighbors on suitable bipartite graphs, or BFS.
+[Our C++17 scorer](src/mostar_graphs/_score.cpp#L377-L418) selects a method for each input. This comparison includes all implementation differences.
 
 The table shows median milliseconds for the 564-vertex graph above in its original order.
 We timed eight native calls per method after one warm-up. These times exclude Python input conversion.
@@ -157,3 +177,11 @@ The intervals describe variation with graph selection.
 We excluded generation, input conversion and compilation.
 
 [Linux CGTea run](https://github.com/ethduke/mostar-graphs-release/actions/runs/52141270836) · [Package checks](https://github.com/ethduke/mostar-graphs-release/actions/workflows/test.yml) · [Methods and measurements](docs/RERUN.md) · [Mac records](docs/rerun/mac.jsonl) · [Linux records](docs/rerun/linux.jsonl) · [Earlier study](docs/BENCHMARK.md) · [Reproduction instructions](docs/BENCHMARK.md#reproduce-the-results)
+
+## Release and citation
+
+[**Version 0.2.0**](https://github.com/ethduke/mostar-graphs-release/releases/tag/v0.2.0) · [Zenodo DOI · 10.5281/zenodo.25700192](https://doi.org/10.5281/zenodo.25700192) · [Benchmark results](docs/RERUN.md) · [6,400 timed calls](docs/rerun/calls.csv)
+
+[ethduke](https://orcid.org/0009-0009-3990-3016) · [Code under MIT](LICENSE) · [Data and documentation under CC BY 4.0](LICENSE-CC-BY-4.0.txt)
+
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index) · [Enumeration paper and proof guide](https://ethduke.github.io/mostar-entropy.html) · [Diameter 11 example](docs/RESEARCH-NOTE.md) · [Citation](CITATION.cff) · [Rights](NOTICE.md)
